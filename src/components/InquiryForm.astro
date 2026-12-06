@@ -460,8 +460,7 @@ const tripTypes = [
             'mailto:eva@migo-tour.com?subject=' +
             encodeURIComponent('Trip enquiry — ' + (payload.name || '')) +
             '&body=' +
-            encodeURIComponent(lines.join('
-'));
+            encodeURIComponent(lines.join(String.fromCharCode(10)));
 
           errorBox.textContent = lang
             ? '送出時發生問題。你可以再試一次，或改用電子郵件寄給我們：'
