@@ -1,0 +1,32 @@
+---
+const platforms = ['TripAdvisor', 'Viator', 'GetYourGuide', 'Klook', 'Airbnb Experiences'];
+---
+
+<section class="border-b border-line bg-paper">
+  <div class="container-x flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
+    <p class="eyebrow shrink-0 text-muted">
+      <span data-en>Booked through the world’s leading platforms</span>
+      <span data-zh>透過國際主流平台預訂</span>
+    </p>
+
+    <div class="hidden flex-wrap items-center gap-x-8 gap-y-2 md:flex">
+      {
+        platforms.map((p) => (
+          <span class="font-display text-[0.95rem] tracking-wide text-ink/60">{p}</span>
+        ))
+      }
+    </div>
+
+    <div class="relative overflow-hidden md:hidden">
+      <div class="marquee-track gap-8">
+        {
+          [...platforms, ...platforms].map((p) => (
+            <span class="font-display text-[0.95rem] tracking-wide whitespace-nowrap text-ink/60">
+              {p}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

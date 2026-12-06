@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+shots/
+.deploy/
+_gh_*.json
+_gh_payload.json
+dev.log
+.DS_Store
+*.log

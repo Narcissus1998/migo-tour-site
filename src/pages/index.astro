@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import About from '../components/About.astro';
+import TwoWays from '../components/TwoWays.astro';
+import GroupCases from '../components/GroupCases.astro';
+import CustomJourneys from '../components/CustomJourneys.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import Contact from '../components/Contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import FloatingCTA from '../components/FloatingCTA.astro';
+---
+
+<Base>
+  <a
+    href="#plan"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-yellow focus:px-4 focus:py-2 focus:text-ink"
+  >
+    Skip to enquiry
+  </a>
+
+  <main>
+    <Hero />
+    <TrustBar />
+    <About />
+    <TwoWays />
+    <GroupCases />
+    <CustomJourneys />
+    <InquiryForm />
+    <Contact />
+  </main>
+
+  <SiteFooter />
+  <FloatingCTA />
+
+  <script is:inline>
+    (function () {
+      var items = document.querySelectorAll('[data-reveal]');
+      if (!items.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) {
+          el.classList.add('is-in');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+      );
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      // Anything already in view on load (hero) shows immediately.
+      requestAnimationFrame(function () {
+        items.forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+            el.classList.add('is-in');
+          }
+        });
+      });
+    })();
+  </script>
+</Base>

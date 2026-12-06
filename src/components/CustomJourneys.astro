@@ -1,0 +1,151 @@
+---
+import { asset } from '../lib/asset';
+import { products } from '../data/content';
+
+const pillars = [
+  {
+    no: '01',
+    title: { en: 'From one traveller', zh: '一人即可成行' },
+    body: { en: 'No minimum group size, no waiting for a departure date.', zh: '沒有成團人數限制，也不必等出團日。' },
+  },
+  {
+    no: '02',
+    title: { en: 'Chinese guide, translation-ready driver', zh: '中文導遊＋翻譯無礙的司機' },
+    body: {
+      en: 'A local guide plus a driver fluent with translation tools — the best value on the ground.',
+      zh: '中文導遊搭配熟練使用翻譯軟體的司機，性價比最好的組合。',
+    },
+  },
+  {
+    no: '03',
+    title: { en: 'Upgrade to multilingual guides', zh: '可升級多語種導遊' },
+    body: {
+      en: 'English, and other languages on request, for a more polished experience.',
+      zh: '英語或其他語言導遊，依需求安排，服務更細緻。',
+    },
+  },
+  {
+    no: '04',
+    title: { en: 'One dedicated coordinator', zh: '專屬客服全程對接' },
+    body: {
+      en: 'The same person from first message to last transfer.', 
+      zh: '從第一則訊息到最後一趟接送，都是同一個人。',
+    },
+  },
+];
+---
+
+<section id="journeys" class="bg-sand py-20 md:py-28">
+  <div class="container-x">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div data-reveal>
+        <p class="eyebrow text-muted">
+          <span data-en>04 — Custom journeys</span>
+          <span data-zh>04 — 小團客製</span>
+        </p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1.02]">
+          <span data-en>Built around you, at your pace.</span>
+          <span data-zh>以你為中心，按你的步調。</span>
+        </h2>
+      </div>
+      <p class="cjk-loose max-w-sm text-[0.92rem] leading-relaxed text-muted" data-reveal>
+        <span data-en
+          >Start from one of our routes below, or tell us what you have in mind — we will shape it
+          from there.</span
+        >
+        <span data-zh>可以從下列路線開始，也可以直接告訴我們你的想法，我們一起把它變成行程。</span>
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        pillars.map((p, i) => (
+          <div class="border-t border-line pt-4" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="text-[10px] tracking-[0.18em] text-muted">{p.no}</span>
+            <h3 class="mt-3 font-display text-[1.1rem] leading-snug">
+              <span data-en>{p.title.en}</span>
+              <span data-zh>{p.title.zh}</span>
+            </h3>
+            <p class="cjk-loose mt-2 text-[0.84rem] leading-relaxed text-ink/60">
+              <span data-en>{p.body.en}</span>
+              <span data-zh>{p.body.zh}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        products.map((product, i) => (
+          <article class="group" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+            <button
+              type="button"
+              class="relative block w-full overflow-hidden text-left"
+              data-customize={product.slug}
+              data-dest={product.slug}
+              aria-label={`Customize: ${product.title.en}`}
+            >
+              <img
+                src={asset(product.img)}
+                alt={product.title.en}
+                width="1400"
+                height="1050"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover transition duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+              <span class="absolute top-3 left-3 bg-paper/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-ink">
+                <span data-en>{product.days.en}</span>
+                <span data-zh>{product.days.zh}</span>
+              </span>
+            </button>
+
+            <div class="mt-4 flex items-start justify-between gap-4 border-t border-line pt-3">
+              <h3 class="font-display text-[1.2rem] leading-snug lg:min-h-[3.4rem]">
+                <span data-en>{product.title.en}</span>
+                <span data-zh>{product.title.zh}</span>
+              </h3>
+              <button
+                type="button"
+                data-customize={product.slug}
+                data-dest={product.slug}
+                class="mt-1 shrink-0 text-muted transition hover:text-orange"
+                aria-label={`Customize: ${product.title.en}`}
+              >
+                <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 11 11 3M4.5 3H11v6.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="cjk-loose mt-2 text-[0.82rem] leading-relaxed text-muted">
+              <span data-en>{product.keywords.en.join(' · ')}</span>
+              <span data-zh>{product.keywords.zh.join(' · ')}</span>
+            </p>
+          </article>
+        ))
+      }
+
+      <div class="flex flex-col justify-center border border-dashed border-line p-8">
+        <p class="eyebrow text-muted">
+          <span data-en>Tailor-made pricing</span>
+          <span data-zh>客製報價</span>
+        </p>
+        <p class="cjk-loose mt-3 font-display text-[1.3rem] leading-snug">
+          <span data-en>Have somewhere else in mind?</span>
+          <span data-zh>心裡有別的地方？</span>
+        </p>
+        <p class="cjk-loose mt-2 text-[0.86rem] leading-relaxed text-muted">
+          <span data-en>Any city, any length, any pace. Tell us the idea and we will quote it.</span>
+          <span data-zh>任何城市、天數與步調。告訴我們想法，我們為你報價。</span>
+        </p>
+        <a href="#plan" class="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink link-underline">
+          <span data-en>Start from scratch</span><span data-zh>從零開始規劃</span>
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

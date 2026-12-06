@@ -1,0 +1,451 @@
+---
+import { destinations, interests } from '../data/content';
+
+const steps = [
+  {
+    no: '01',
+    title: { en: 'Tell us your idea', zh: '告訴我們你的想法' },
+    body: {
+      en: 'Where, when, how many, and what you hope the trip to feel like.',
+      zh: '想去哪裡、什麼時候、幾個人，以及希望這趟旅行是什麼感覺。',
+    },
+  },
+  {
+    no: '02',
+    title: { en: 'We design & quote', zh: '我們設計並報價' },
+    body: {
+      en: 'A first outline and a clear price, usually within 24 hours.',
+      zh: '初版行程與清楚的報價，通常 24 小時內回覆。',
+    },
+  },
+  {
+    no: '03',
+    title: { en: 'You travel', zh: '你出發' },
+    body: {
+      en: 'Refine the details together, then travel with someone on call.',
+      zh: '一起調整細節，出發後全程有人對接。',
+    },
+  },
+];
+
+const groupSizes = ['1', '2–3', '4–6', '7–10', '11+'];
+
+const tripTypes = [
+  { value: 'private', en: 'Private', zh: '私人' },
+  { value: 'family', en: 'Family', zh: '家庭' },
+  { value: 'friends', en: 'Friends', zh: '朋友' },
+  { value: 'company', en: 'Company group', zh: '企業團體' },
+];
+---
+
+<section id="plan" class="border-t border-line bg-paper py-20 md:py-28">
+  <div class="container-x">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-10">
+      <div class="md:col-span-4">
+        <p class="eyebrow text-muted" data-reveal>
+          <span data-en>05 — Start planning</span>
+          <span data-zh>05 — 開始規劃</span>
+        </p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.03]" data-reveal>
+          <span data-en>Tell us what you have in mind.</span>
+          <span data-zh>說說你心裡的旅程。</span>
+        </h2>
+        <p class="cjk-loose mt-5 text-[0.95rem] leading-relaxed text-muted" data-reveal>
+          <span data-en
+            >No obligation, and no deposit to start. A real person reads every enquiry.</span
+          >
+          <span data-zh>無需承諾，開始規劃不收訂金。每一則訊息都由真人閱讀。</span>
+        </p>
+
+        <ol class="mt-10 space-y-6" data-reveal>
+          {
+            steps.map((step) => (
+              <li class="flex gap-4">
+                <span class="mt-1 text-[10px] tracking-[0.18em] text-muted">{step.no}</span>
+                <div class="border-l border-line pl-4">
+                  <h3 class="font-display text-[1.05rem] leading-snug">
+                    <span data-en>{step.title.en}</span>
+                    <span data-zh>{step.title.zh}</span>
+                  </h3>
+                  <p class="cjk-loose mt-1 text-[0.84rem] leading-relaxed text-ink/60">
+                    <span data-en>{step.body.en}</span>
+                    <span data-zh>{step.body.zh}</span>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="mt-10 border-t border-line pt-5" data-reveal>
+          <p class="text-[0.8rem] text-muted">
+            <span data-en>Prefer to talk first?</span>
+            <span data-zh>想先聊聊？</span>
+          </p>
+          <a
+            href="https://wa.me/8618982284481"
+            target="_blank"
+            rel="noopener"
+            class="mt-2 inline-flex items-center gap-2 text-[0.92rem] link-underline"
+          >
+            <span data-en>Message us on WhatsApp</span>
+            <span data-zh>用 WhatsApp 聯絡我們</span>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 11 11 3M4.5 3H11v6.5" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 md:col-start-6">
+        <div class="border border-line bg-white p-6 md:p-9">
+          <form id="inquiry-form" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>Name</span><span data-zh>姓名</span>
+                  <span class="text-orange">*</span>
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  class="field"
+                  data-ph-en="Your name"
+                  data-ph-zh="你的名字"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>Email</span><span data-zh>電子郵件</span>
+                  <span class="text-orange">*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  class="field"
+                  data-ph-en="you@example.com"
+                  data-ph-zh="you@example.com"
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div>
+                <label for="whatsapp" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>WhatsApp / WeChat</span><span data-zh>WhatsApp / 微信</span>
+                </label>
+                <input
+                  id="whatsapp"
+                  name="contact"
+                  type="text"
+                  class="field"
+                  data-ph-en="+1 555 000 0000 or WeChat ID"
+                  data-ph-zh="+886 900 000 000 或微信號"
+                  placeholder="+1 555 000 0000 or WeChat ID"
+                />
+              </div>
+
+              <div>
+                <label for="country" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>Country</span><span data-zh>國家 / 地區</span>
+                </label>
+                <select id="country" name="country" class="field">
+                  <option value="" data-label-en="Select…" data-label-zh="請選擇…">Select…</option>
+                  <option value="US" data-label-en="United States" data-label-zh="美國">United States</option>
+                  <option value="GB" data-label-en="United Kingdom" data-label-zh="英國">United Kingdom</option>
+                  <option value="AU" data-label-en="Australia" data-label-zh="澳洲">Australia</option>
+                  <option value="CA" data-label-en="Canada" data-label-zh="加拿大">Canada</option>
+                  <option value="DE" data-label-en="Germany" data-label-zh="德國">Germany</option>
+                  <option value="FR" data-label-en="France" data-label-zh="法國">France</option>
+                  <option value="NL" data-label-en="Netherlands" data-label-zh="荷蘭">Netherlands</option>
+                  <option value="ES" data-label-en="Spain" data-label-zh="西班牙">Spain</option>
+                  <option value="IT" data-label-en="Italy" data-label-zh="義大利">Italy</option>
+                  <option value="SG" data-label-en="Singapore" data-label-zh="新加坡">Singapore</option>
+                  <option value="MY" data-label-en="Malaysia" data-label-zh="馬來西亞">Malaysia</option>
+                  <option value="JP" data-label-en="Japan" data-label-zh="日本">Japan</option>
+                  <option value="KR" data-label-en="South Korea" data-label-zh="韓國">South Korea</option>
+                  <option value="TW" data-label-en="Taiwan" data-label-zh="台灣">Taiwan</option>
+                  <option value="HK" data-label-en="Hong Kong" data-label-zh="香港">Hong Kong</option>
+                  <option value="other" data-label-en="Other" data-label-zh="其他">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="dates" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>Travel dates</span><span data-zh>旅行日期</span>
+                </label>
+                <input
+                  id="dates"
+                  name="dates"
+                  type="text"
+                  class="field"
+                  data-ph-en="e.g. 12–18 Oct, flexible"
+                  data-ph-zh="例如：10/12–10/18，可調整"
+                  placeholder="e.g. 12–18 Oct, flexible"
+                />
+              </div>
+
+              <div>
+                <span class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                  <span data-en>Days on the road</span><span data-zh>預計天數</span>
+                </span>
+                <input
+                  id="duration"
+                  name="duration"
+                  type="text"
+                  class="field"
+                  data-ph-en="e.g. 5 days"
+                  data-ph-zh="例如：5 天"
+                  placeholder="e.g. 5 days"
+                />
+              </div>
+            </div>
+
+            <fieldset class="mt-7">
+              <legend class="mb-2.5 text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span data-en>Group size</span><span data-zh>人數</span>
+                <span class="text-orange">*</span>
+              </legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  groupSizes.map((size, i) => (
+                    <label class="chip min-w-[3.4rem] justify-center">
+                      <input type="radio" name="groupSize" value={size} required />
+                      <span data-en>{size}</span>
+                      <span data-zh>{size}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="mt-6">
+              <legend class="mb-2.5 text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span data-en>Trip type</span><span data-zh>旅遊類型</span>
+                <span class="text-orange">*</span>
+              </legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  tripTypes.map((type) => (
+                    <label class="chip">
+                      <input type="radio" name="tripType" value={type.value} required />
+                      <span data-en>{type.en}</span>
+                      <span data-zh>{type.zh}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="mt-6">
+              <legend class="mb-2.5 text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span data-en>Where would you like to go?</span><span data-zh>想去哪裡？</span>
+              </legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  destinations.map((d, i) => (
+                    <label class="chip">
+                      <input
+                        type="checkbox"
+                        name="destinations"
+                        value={['chengdu', 'jiuzhaigou', 'siguniang', 'chongqing', 'xian', 'qingdao', 'other'][i]}
+                      />
+                      <span data-en>{d.en}</span>
+                      <span data-zh>{d.zh}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="mt-6">
+              <legend class="mb-2.5 text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span data-en>What interests you?</span><span data-zh>你對什麼有興趣？</span>
+              </legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  interests.map((it, i) => (
+                    <label class="chip">
+                      <input
+                        type="checkbox"
+                        name="interests"
+                        value={['culture', 'food', 'nature', 'pandas', 'adventure', 'photography'][i]}
+                      />
+                      <span data-en>{it.en}</span>
+                      <span data-zh>{it.zh}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div class="mt-6">
+              <label for="message" class="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-muted">
+                <span data-en>Anything else we should know?</span><span data-zh>還有什麼想告訴我們？</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="3"
+                class="field resize-none"
+                data-ph-en="Travelling with children, a celebration, a place you have always wanted to see…"
+                data-ph-zh="帶小孩同行、想慶祝某件事、一直想去的地方……"
+                placeholder="Travelling with children, a celebration, a place you have always wanted to see…"
+              ></textarea>
+            </div>
+
+            <div class="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label for="company_url">Company URL</label>
+              <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <p class="cjk-loose max-w-xs text-[0.74rem] leading-relaxed text-muted">
+                <span data-en>We only use these details to reply to your enquiry.</span>
+                <span data-zh>你的資料只會用於回覆這次諮詢。</span>
+              </p>
+              <button type="submit" class="btn btn-dark w-full sm:w-auto" id="submit-btn">
+                <span data-en>Send inquiry</span><span data-zh>送出諮詢</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+              </button>
+            </div>
+
+            <p id="form-error" class="mt-3 hidden text-[0.82rem] text-orange" role="alert"></p>
+          </form>
+
+          <div id="form-success" class="hidden py-6 text-center">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12.5 9.5 18 20 6.5" stroke="#16130e" stroke-width="1.8" />
+              </svg>
+            </span>
+            <h3 class="mt-5 font-display text-[1.6rem] leading-snug">
+              <span data-en>Thank you — we have your enquiry.</span>
+              <span data-zh>謝謝你，我們已收到你的諮詢。</span>
+            </h3>
+            <p class="cjk-loose mx-auto mt-2 max-w-sm text-[0.9rem] leading-relaxed text-muted">
+              <span data-en>We will reply within 24 hours, usually much sooner.</span>
+              <span data-zh>我們會在 24 小時內回覆，通常更快。</span>
+            </p>
+            <a
+              href="https://wa.me/8618982284481"
+              target="_blank"
+              rel="noopener"
+              class="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] link-underline"
+            >
+              <span data-en>Or message us on WhatsApp</span>
+              <span data-zh>或直接用 WhatsApp 聯絡</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('inquiry-form');
+    if (!form) return;
+
+    var success = document.getElementById('form-success');
+    var errorBox = document.getElementById('form-error');
+    var submitBtn = document.getElementById('submit-btn');
+
+    var DEST_MAP = {
+      jiuzhaigou: 'jiuzhaigou',
+      siguniang: 'siguniang',
+      panda: 'chengdu',
+      wulong: 'chongqing',
+      chongqing: 'chongqing',
+      qingdao: 'qingdao',
+      xian: 'xian',
+    };
+
+    document.querySelectorAll('[data-customize]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dest = DEST_MAP[btn.getAttribute('data-dest')] || btn.getAttribute('data-dest');
+        var input = form.querySelector('input[name="destinations"][value="' + dest + '"]');
+        if (input) {
+          input.checked = true;
+          var chip = input.closest('.chip');
+          chip.style.boxShadow = '0 0 0 3px rgba(245,206,62,.55)';
+          setTimeout(function () {
+            chip.style.boxShadow = '';
+          }, 2200);
+        }
+        document.getElementById('plan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () {
+          var name = document.getElementById('name');
+          if (name && window.innerWidth > 768) name.focus({ preventScroll: true });
+        }, 500);
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      errorBox.classList.add('hidden');
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var data = new FormData(form);
+      var payload = {
+        name: data.get('name'),
+        email: data.get('email'),
+        contact: data.get('contact'),
+        country: data.get('country'),
+        dates: data.get('dates'),
+        duration: data.get('duration'),
+        groupSize: data.get('groupSize'),
+        tripType: data.get('tripType'),
+        destinations: data.getAll('destinations'),
+        interests: data.getAll('interests'),
+        message: data.get('message'),
+        company_url: data.get('company_url'),
+        language: document.documentElement.getAttribute('data-lang') || 'en',
+        page: location.href,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.6';
+
+      fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          return res.json().catch(function () {
+            return {};
+          });
+        })
+        .then(function () {
+          form.classList.add('hidden');
+          success.classList.remove('hidden');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+          var lang = document.documentElement.getAttribute('data-lang') === 'zh-Hant';
+          errorBox.textContent = lang
+            ? '送出時發生問題，請再試一次，或直接用 WhatsApp 聯絡我們。'
+            : 'Something went wrong. Please try again, or message us on WhatsApp.';
+          errorBox.classList.remove('hidden');
+        });
+    });
+  })();
+</script>

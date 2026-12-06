@@ -1,0 +1,294 @@
+---
+import { asset } from '../lib/asset';
+import { groupCases } from '../data/content';
+
+const [featured, ...rest] = groupCases;
+---
+
+<section id="group" class="bg-paper py-20 md:py-28">
+  <div class="container-x">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div data-reveal>
+        <p class="eyebrow text-muted">
+          <span data-en>03 — Group travel</span>
+          <span data-zh>03 — 團隊旅遊</span>
+        </p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1.02]">
+          <span data-en>Selected group journeys</span>
+          <span data-zh>精選團隊案例</span>
+        </h2>
+      </div>
+      <p class="cjk-loose max-w-sm text-[0.92rem] leading-relaxed text-muted" data-reveal>
+        <span data-en
+          >From bank client appreciation events to nationwide volunteer programmes — and journeys
+          beyond the border.</span
+        >
+        <span data-zh>從銀行客戶答謝會到全國性志工行動，也有跨出國門的旅程。</span>
+      </p>
+    </div>
+
+    <!-- featured -->
+    <article class="mt-12 grid gap-8 border-t border-line pt-8 md:grid-cols-12 md:gap-10" data-reveal>
+      <button
+        type="button"
+        class="group relative block w-full overflow-hidden md:col-span-7"
+        data-case={featured.id}
+        aria-label="View case study"
+      >
+        <img
+          src={asset(featured.img)}
+          alt={featured.project.en}
+          width="1800"
+          height="1200"
+          loading="lazy"
+          class="aspect-[4/3] w-full object-cover transition duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+        />
+        <span
+          class="absolute bottom-4 left-4 inline-flex items-center gap-2 bg-paper/95 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-ink"
+        >
+          <span data-en>Open case</span><span data-zh>查看案例</span>
+          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="flex flex-col justify-center md:col-span-5">
+        <div class="flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-muted">
+          <span class="bg-yellow px-2 py-1 text-ink">Featured</span>
+          <span>{featured.year}</span>
+        </div>
+
+        <p class="mt-6 text-[0.8rem] uppercase tracking-[0.14em] text-muted">
+          <span data-en>{featured.client.en}</span>
+          <span data-zh>{featured.client.zh}</span>
+        </p>
+
+        <h3 class="mt-2 font-display text-[clamp(1.5rem,2.4vw,2.1rem)] leading-snug">
+          <span data-en>{featured.project.en}</span>
+          <span data-zh>{featured.project.zh}</span>
+        </h3>
+
+        <dl class="mt-7 grid grid-cols-2 gap-4 border-t border-line pt-5 text-[0.85rem]">
+          <div>
+            <dt class="text-[10px] uppercase tracking-[0.16em] text-muted">
+              <span data-en>Destination</span><span data-zh>目的地</span>
+            </dt>
+            <dd class="mt-1">
+              <span data-en>{featured.destination.en}</span>
+              <span data-zh>{featured.destination.zh}</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[10px] uppercase tracking-[0.16em] text-muted">
+              <span data-en>Group size</span><span data-zh>規模</span>
+            </dt>
+            <dd class="mt-1">
+              <span data-en>{featured.scale.en}</span>
+              <span data-zh>{featured.scale.zh}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {
+            featured.tags.en.map((tag, i) => (
+              <span class="border border-line px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-muted">
+                <span data-en>{tag}</span>
+                <span data-zh>{featured.tags.zh[i]}</span>
+              </span>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          data-case={featured.id}
+          class="mt-7 inline-flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink link-underline"
+        >
+          <span data-en>Read the full case</span><span data-zh>閱讀完整案例</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- grid -->
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 md:mt-14 md:gap-10">
+      {
+        rest.map((item, index) => (
+          <article class="group" data-reveal style={`--reveal-delay:${index * 70}ms`}>
+            <button
+              type="button"
+              class="block w-full overflow-hidden"
+              data-case={item.id}
+              aria-label={`View case study: ${item.project.en}`}
+            >
+              <img
+                src={asset(item.img)}
+                alt={item.project.en}
+                width="1800"
+                height="1200"
+                loading="lazy"
+                class="aspect-[3/2] w-full object-cover transition duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              />
+            </button>
+
+            <div class="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-3">
+              <p class="text-[0.72rem] uppercase tracking-[0.14em] text-muted">
+                <span data-en>{item.client.en}</span>
+                <span data-zh>{item.client.zh}</span>
+              </p>
+              <span class="text-[0.72rem] text-muted">{item.year}</span>
+            </div>
+
+            <button type="button" data-case={item.id} class="mt-2 block text-left">
+              <h3 class="font-display text-[1.15rem] leading-snug group-hover:text-orange">
+                <span data-en>{item.project.en}</span>
+                <span data-zh>{item.project.zh}</span>
+              </h3>
+            </button>
+
+            <p class="mt-1 text-[0.8rem] text-muted">
+              <span data-en>{item.destination.en} · {item.scale.en}</span>
+              <span data-zh>{item.destination.zh} · {item.scale.zh}</span>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+      <p class="cjk-loose max-w-lg text-[0.95rem] text-ink/75">
+        <span data-en>Planning something for a group? We can start from a brief or a blank page.</span>
+        <span data-zh>正在為團體規劃行程？有需求簡報，或從零開始，都可以找我們。</span>
+      </p>
+      <a href="#plan" class="btn btn-dark">
+        <span data-en>Plan a group trip</span><span data-zh>規劃團隊行程</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<dialog
+  id="case-dialog"
+  class="m-auto w-[min(92vw,880px)] max-h-[90svh] overflow-y-auto border border-line bg-paper p-0 text-ink"
+>
+  <div class="relative">
+    <img id="dlg-img" alt="" class="aspect-[16/9] w-full bg-sand object-cover" />
+    <button
+      type="button"
+      id="dlg-close"
+      class="absolute top-3 right-3 grid h-10 w-10 place-items-center bg-ink/70 text-paper backdrop-blur transition hover:bg-ink"
+      aria-label="Close"
+    >
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="p-6 md:p-10">
+    <div class="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-muted">
+      <span id="dlg-year"></span>
+      <span class="h-px w-6 bg-line"></span>
+      <span id="dlg-client"></span>
+    </div>
+
+    <h3 id="dlg-project" class="mt-4 font-display text-[clamp(1.5rem,3vw,2.2rem)] leading-snug"></h3>
+
+    <dl class="mt-6 grid gap-4 border-y border-line py-5 text-[0.9rem] sm:grid-cols-2">
+      <div>
+        <dt class="text-[10px] uppercase tracking-[0.16em] text-muted">
+          <span data-en>Destination</span><span data-zh>目的地</span>
+        </dt>
+        <dd id="dlg-destination" class="mt-1"></dd>
+      </div>
+      <div>
+        <dt class="text-[10px] uppercase tracking-[0.16em] text-muted">
+          <span data-en>Group size</span><span data-zh>規模</span>
+        </dt>
+        <dd id="dlg-scale" class="mt-1"></dd>
+      </div>
+    </dl>
+
+    <p id="dlg-summary" class="cjk-loose mt-6 text-[0.98rem] leading-relaxed text-ink/80"></p>
+    <div id="dlg-tags" class="mt-6 flex flex-wrap gap-2"></div>
+
+    <div class="mt-8 border-t border-line pt-6">
+      <a href="#plan" id="dlg-cta" class="btn btn-dark w-full sm:w-auto">
+        <span data-en>Start a similar enquiry</span><span data-zh>詢問類似行程</span>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="cases-data" set:html={JSON.stringify(groupCases.map((item) => ({ ...item, img: asset(item.img) })))} />
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('case-dialog');
+    if (!dialog) return;
+
+    var data = JSON.parse(document.getElementById('cases-data').textContent);
+    var current = null;
+
+    function lang() {
+      return document.documentElement.getAttribute('data-lang') === 'zh-Hant' ? 'zh' : 'en';
+    }
+
+    function render() {
+      if (!current) return;
+      var l = lang();
+      var item = data.filter(function (c) {
+        return c.id === current;
+      })[0];
+      if (!item) return;
+
+      document.getElementById('dlg-img').src = item.img;
+      document.getElementById('dlg-img').alt = item.project[l];
+      document.getElementById('dlg-year').textContent = item.year;
+      document.getElementById('dlg-client').textContent = item.client[l];
+      document.getElementById('dlg-project').textContent = item.project[l];
+      document.getElementById('dlg-destination').textContent = item.destination[l];
+      document.getElementById('dlg-scale').textContent = item.scale[l];
+      document.getElementById('dlg-summary').textContent = item.summary[l];
+      document.getElementById('dlg-tags').innerHTML = item.tags[l]
+        .map(function (t) {
+          return (
+            '<span class="border border-line px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-muted">' +
+            t +
+            '</span>'
+          );
+        })
+        .join('');
+
+      var cta = document.getElementById('dlg-cta');
+      cta.querySelectorAll('[data-en]').forEach(function (el) {
+        el.style.display = l === 'en' ? '' : 'none';
+      });
+      cta.querySelectorAll('[data-zh]').forEach(function (el) {
+        el.style.display = l === 'zh' ? '' : 'none';
+      });
+    }
+
+    document.querySelectorAll('[data-case]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        current = btn.getAttribute('data-case');
+        render();
+        dialog.showModal();
+      });
+    });
+
+    document.getElementById('dlg-close').addEventListener('click', function () {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('langchange', render);
+  })();
+</script>

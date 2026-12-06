@@ -1,0 +1,22 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+}
+const { variant = 'light' } = Astro.props;
+const base = variant === 'dark' ? 'text-paper' : 'text-ink';
+---
+
+<div class={`flex items-center gap-1 ${base}`} role="group" aria-label="Language / 語言">
+  <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+  <span class="text-[10px] opacity-25" aria-hidden="true">/</span>
+  <button type="button" class="lang-btn" data-set-lang="zh-Hant" aria-pressed="false">繁中</button>
+</div>
+
+<script is:inline>
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-set-lang]');
+    if (btn && typeof window.migoSetLang === 'function') {
+      window.migoSetLang(btn.getAttribute('data-set-lang'));
+    }
+  });
+</script>

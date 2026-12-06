@@ -1,0 +1,97 @@
+---
+import { asset } from '../lib/asset';
+import LangToggle from './LangToggle.astro';
+---
+
+<section id="top" class="relative isolate min-h-[100svh] overflow-hidden bg-ink text-paper">
+  <img
+    src={asset('/images/hero-sichuan.webp')}
+    alt="Snow peaks rising above a sea of clouds in western Sichuan"
+    class="hero-media absolute inset-0 -z-10 h-full w-full object-cover object-center"
+    width="2000"
+    height="1125"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/45 to-ink/20"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_12%_15%,transparent_0%,rgba(22,19,14,0.45)_100%)]"
+  >
+  </div>
+
+  <div class="relative flex min-h-[100svh] flex-col">
+    <header class="container-x flex items-center justify-between py-6 md:py-8">
+      <a href="#top" class="inline-flex items-center" aria-label="Migo Tour — home">
+        <img
+          src={asset('/images/logo.png')}
+          alt="Migo Tour"
+          width="600"
+          height="600"
+          class="h-12 w-auto md:h-14"
+        />
+      </a>
+      <div class="flex items-center gap-4">
+        <span class="hidden text-[10px] uppercase tracking-[0.22em] text-paper/45 sm:inline">
+          Chengdu · China
+        </span>
+        <LangToggle variant="dark" />
+      </div>
+    </header>
+
+    <div class="container-x flex flex-1 flex-col justify-end pb-10 md:pb-14">
+      <div class="grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
+        <div class="md:col-span-8">
+          <p class="eyebrow text-yellow" data-reveal>
+            <span data-en>Inbound travel · Private &amp; group</span>
+            <span data-zh>入境旅遊 · 私人與團隊</span>
+          </p>
+
+          <h1
+            class="mt-5 font-display text-[clamp(3rem,8.4vw,7.6rem)] leading-[0.9] tracking-[-0.03em]"
+            data-reveal
+            style="--reveal-delay:80ms"
+          >
+            <span data-en>Travel China<br /><em class="italic text-yellow">your way.</em></span>
+            <span data-zh>用你的方式<br /><em class="italic text-yellow">旅行中國。</em></span>
+          </h1>
+        </div>
+
+        <div class="md:col-span-4 md:pb-3" data-reveal style="--reveal-delay:200ms">
+          <p class="cjk-loose max-w-sm text-[0.98rem] leading-relaxed text-paper/80">
+            <span data-en
+              >Bridging the world through travel — and sharing the authentic spirit of China.</span
+            >
+            <span data-zh>以旅行連結世界，分享真實而日常的中國。</span>
+          </p>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href="#plan" class="btn btn-primary w-full sm:w-auto">
+              <span data-en>Plan your trip</span><span data-zh>規劃你的旅程</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path>
+              </svg>
+            </a>
+            <a href="#group" class="btn btn-ghost w-full sm:w-auto">
+              <span data-en>Group travel</span><span data-zh>團隊旅遊</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-10 flex items-end justify-end gap-6 border-t border-paper/15 pt-5 text-[10px] uppercase tracking-[0.2em] text-paper/50 sm:justify-between"
+      >
+        <a href="#about" class="group hidden items-center gap-3 hover:text-paper sm:inline-flex">
+          <span
+            class="inline-block h-8 w-px animate-pulse bg-paper/40 transition group-hover:bg-yellow"
+          ></span>
+          <span data-en>Scroll to explore</span><span data-zh>向下探索</span>
+        </a>
+        <div class="text-right whitespace-nowrap">
+          <span data-en>Western Sichuan · 3,200 m</span>
+          <span data-zh>川西高原 · 海拔 3,200 公尺</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

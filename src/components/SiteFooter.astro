@@ -1,0 +1,90 @@
+---
+import { asset } from '../lib/asset';
+import LangToggle from './LangToggle.astro';
+---
+
+<footer class="bg-ink text-paper">
+  <div class="container-x border-t border-paper/12 pt-12 pb-24 md:py-16">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <img
+          src={asset('/images/logo.png')}
+          alt="Migo Tour"
+          width="600"
+          height="600"
+          class="h-16 w-auto"
+          loading="lazy"
+        />
+        <p class="cjk-loose mt-5 font-display text-[1.15rem] leading-snug text-paper/85">
+          <span data-en>Travel China your way.</span>
+          <span data-zh>用你的方式，旅行中國。</span>
+        </p>
+        <p class="cjk-loose mt-2 text-[0.85rem] leading-relaxed text-paper/45">
+          <span data-en>Bridging the world through travel — sharing the authentic spirit of China.</span>
+          <span data-zh>以旅行連結世界，分享真實的中國。</span>
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-8 sm:flex-row sm:gap-16">
+        <div>
+          <p class="eyebrow text-paper/35">
+            <span data-en>Contact</span><span data-zh>聯絡</span>
+          </p>
+          <ul class="mt-3 space-y-2 text-[0.85rem] text-paper/60">
+            <li>
+              <a href="mailto:eva@migo-tour.com" class="link-underline hover:text-paper">eva@migo-tour.com</a>
+            </li>
+            <li>
+              <a href="https://wa.me/8618982284481" target="_blank" rel="noopener" class="link-underline hover:text-paper">
+                WhatsApp · +86 189 8228 4481
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://work.weixin.qq.com/ca/cawcded4eec5b475d5"
+                target="_blank"
+                rel="noopener"
+                class="link-underline hover:text-paper"
+              >
+                <span data-en>WeChat · add us</span>
+                <span data-zh>微信 · 點擊加入我們</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="eyebrow text-paper/35">
+            <span data-en>Studio</span><span data-zh>工作室</span>
+          </p>
+          <address class="mt-3 text-[0.85rem] not-italic leading-relaxed text-paper/60">
+            <span data-en>Chengdu, Sichuan<br />China</span>
+            <span data-zh>中國四川<br />成都</span>
+          </address>
+          <div class="mt-4">
+            <LangToggle variant="dark" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-paper/12 pt-5 text-[0.72rem] text-paper/35 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year">2025</span> Migo Tour. All rights reserved.</p>
+      <div class="flex gap-6">
+        <span>
+          <span data-en>Made in Chengdu</span>
+          <span data-zh>成都製造</span>
+        </span>
+        <a href="#top" class="link-underline hover:text-paper/70">
+          <span data-en>Back to top ↑</span>
+          <span data-zh>回到頂部 ↑</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+</script>

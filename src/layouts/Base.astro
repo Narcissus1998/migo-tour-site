@@ -1,0 +1,181 @@
+---
+import { asset } from '../lib/asset';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: 'Migo China',
+  alternateName: 'Migo Tour',
+  url: 'https://migotour.com/',
+  logo: 'https://migotour.com/images/logo.png',
+  description:
+    'Chengdu-based inbound travel company creating tailor-made private journeys and group travel experiences across China.',
+  email: 'eva@migo-tour.com',
+  telephone: '+86 189 8228 4481',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chengdu',
+    addressRegion: 'Sichuan',
+    addressCountry: 'CN',
+  },
+  areaServed: ['CN', 'Worldwide'],
+  inLanguage: ['en', 'zh-Hant'],
+  knowsLanguage: ['en', 'zh-Hant', 'zh-Hans'],
+  slogan: 'Travel China your way.',
+};
+---
+
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#16130e" />
+
+    <title>{title ?? 'Migo China — Tailor-made & Group Travel Across China'}</title>
+    <meta
+      name="description"
+      content="Based in Chengdu, Migo China designs private, tailor-made and group journeys across China — from Jiuzhaigou and Siguniang to Chongqing and Xi'an. From one traveler onward."
+    />
+
+    <link rel="canonical" href="https://migotour.com/" />
+    <link rel="alternate" hreflang="en" href="https://migotour.com/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://migotour.com/?lang=zh-Hant" />
+    <link rel="alternate" hreflang="x-default" href="https://migotour.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Migo China" />
+    <meta property="og:title" content="Migo China — Travel China your way." />
+    <meta
+      property="og:description"
+      content="Tailor-made private journeys and group travel experiences across China, designed from Chengdu."
+    />
+    <meta property="og:image" content="https://migotour.com/images/hero-sichuan.webp" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" as="image" href={asset('/images/hero-sichuan.webp')} fetchpriority="high" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var TITLES = {
+          en: 'Migo China — Tailor-made & Group Travel Across China',
+          'zh-Hant': 'Migo China｜中國客製化行程與團隊旅遊',
+        };
+        var DESC = {
+          en: 'Based in Chengdu, Migo China designs private, tailor-made and group journeys across China — from Jiuzhaigou and Siguniang to Chongqing and Xi’an. From one traveler onward.',
+          'zh-Hant':
+            'Migo China 立足成都，為全球旅客規劃中國私人客製與團隊行程——九寨溝、四姑娘山、重慶、西安，一人即可成行。',
+        };
+
+        function norm(v) {
+          if (!v) return null;
+          v = String(v).toLowerCase();
+          if (v.indexOf('zh') === 0) return 'zh-Hant';
+          if (v.indexOf('en') === 0) return 'en';
+          return null;
+        }
+
+        var params = new URLSearchParams(location.search);
+        var stored = null;
+        try {
+          stored = localStorage.getItem('migo_lang');
+        } catch (e) {}
+
+        var lang = norm(params.get('lang')) || norm(stored);
+
+        if (!lang) {
+          var list =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ''];
+          for (var i = 0; i < list.length; i++) {
+            var hit = norm(list[i]);
+            if (hit) {
+              lang = hit;
+              break;
+            }
+          }
+        }
+
+        if (!lang) {
+          var geo = (root.getAttribute('data-geo') || '').toUpperCase();
+          if (geo === 'HK' || geo === 'TW' || geo === 'MO') lang = 'zh-Hant';
+        }
+
+        if (!lang) lang = 'en';
+
+        function apply(target) {
+          root.setAttribute('data-lang', target);
+          root.setAttribute('lang', target === 'zh-Hant' ? 'zh-Hant' : 'en');
+          document.title = TITLES[target] || TITLES.en;
+
+          var meta = document.querySelector('meta[name="description"]');
+          if (meta) meta.setAttribute('content', DESC[target] || DESC.en);
+
+          var ogLocale = document.querySelector('meta[property="og:locale"]');
+          if (ogLocale) ogLocale.setAttribute('content', target === 'zh-Hant' ? 'zh_TW' : 'en_US');
+
+          document.querySelectorAll('[data-ph-en]').forEach(function (el) {
+            el.setAttribute(
+              'placeholder',
+              target === 'zh-Hant' ? el.getAttribute('data-ph-zh') : el.getAttribute('data-ph-en')
+            );
+          });
+
+          document.querySelectorAll('[data-label-en]').forEach(function (el) {
+            el.textContent =
+              target === 'zh-Hant' ? el.getAttribute('data-label-zh') : el.getAttribute('data-label-en');
+          });
+
+          document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === target));
+          });
+
+          document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: target } }));
+        }
+
+        window.migoApplyLang = apply;
+        window.migoLang = lang;
+        window.migoSetLang = function (target) {
+          target = target === 'zh-Hant' ? 'zh-Hant' : 'en';
+          try {
+            localStorage.setItem('migo_lang', target);
+          } catch (e) {}
+          window.migoLang = target;
+          apply(target);
+        };
+
+        apply(lang);
+
+        if (params.get('lang')) {
+          try {
+            localStorage.setItem('migo_lang', lang);
+          } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          apply(window.migoLang);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

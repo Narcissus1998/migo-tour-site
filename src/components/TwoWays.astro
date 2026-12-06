@@ -1,0 +1,128 @@
+---
+import { asset } from '../lib/asset';
+const cards = [
+  {
+    href: '#group',
+    index: '01',
+    img: '/images/case-ganzi.webp',
+    alt: 'A group of guests at an appreciation event in Ganzi, Sichuan',
+    label: { en: 'Group & corporate', zh: '團隊與企業' },
+    title: { en: 'Group & Corporate Travel', zh: '團隊與企業旅遊' },
+    body: {
+      en: 'Incentive trips, client appreciation events, conferences and team retreats — planned end to end, on the ground and on the day.',
+      zh: '獎勵旅遊、客戶答謝會、會議與團隊凝聚——從規劃到執行，全程有人負責到最後一刻。',
+    },
+    tags: [
+      { en: 'Incentive', zh: '獎勵旅遊' },
+      { en: 'MICE', zh: '會獎旅遊' },
+      { en: 'Appreciation events', zh: '答謝活動' },
+    ],
+    cta: { en: 'See our group work', zh: '看團隊案例' },
+  },
+  {
+    href: '#plan',
+    index: '02',
+    img: '/images/custom-forest.webp',
+    alt: 'A quiet forest path in the mountains of Sichuan',
+    label: { en: 'Private & small group', zh: '私人與小團' },
+    title: { en: 'Private & Small-Group Journeys', zh: '私人與小團行程' },
+    body: {
+      en: 'Tailor-made itineraries from one traveller up — your interests, your pace, your China, with a local guide who knows the way.',
+      zh: '一人即可成行的客製行程——你的興趣、你的步調、你的中國，由熟悉路的在地導遊帶你走。',
+    },
+    tags: [
+      { en: 'From 1 traveller', zh: '一人成行' },
+      { en: 'Flexible dates', zh: '日期彈性' },
+      { en: 'Local guides', zh: '在地導遊' },
+    ],
+    cta: { en: 'Start planning', zh: '開始規劃' },
+  },
+];
+---
+
+<section id="ways" class="bg-ink py-20 text-paper md:py-28">
+  <div class="container-x">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div data-reveal>
+        <p class="eyebrow text-paper/40">
+          <span data-en>02 — Two ways to travel</span>
+          <span data-zh>02 — 兩種同行方式</span>
+        </p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,4vw,3.6rem)] leading-[1.02]">
+          <span data-en>Choose your kind of journey.</span>
+          <span data-zh>選擇適合你的旅行方式。</span>
+        </h2>
+      </div>
+      <p class="cjk-loose max-w-xs text-[0.9rem] leading-relaxed text-paper/55 md:text-right" data-reveal>
+        <span data-en
+          >Two teams, one standard: everything planned in advance, someone on call throughout.</span
+        >
+        <span data-zh>兩條業務線，同一個標準：事先規劃清楚，全程有人對接。</span>
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">
+      {
+        cards.map((card) => (
+          <a
+            href={card.href}
+            class="group relative block overflow-hidden bg-ink-soft"
+            data-reveal
+          >
+            <img
+              src={asset(card.img)}
+              alt={card.alt}
+              width="1600"
+              height="1100"
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:opacity-80"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"></div>
+
+            <div class="relative flex min-h-[430px] flex-col justify-between p-6 md:min-h-[520px] md:p-9">
+              <div class="flex items-start justify-between">
+                <span class="eyebrow text-paper/45">
+                  {card.index} — <span data-en>{card.label.en}</span>
+                  <span data-zh>{card.label.zh}</span>
+                </span>
+                <span class="grid h-10 w-10 place-items-center rounded-full border border-paper/25 transition group-hover:border-yellow group-hover:bg-yellow group-hover:text-ink">
+                  <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M3 11 11 3M4.5 3H11v6.5" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </span>
+              </div>
+
+              <div>
+                <h3 class="font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-tight">
+                  <span data-en>{card.title.en}</span>
+                  <span data-zh>{card.title.zh}</span>
+                </h3>
+                <p class="cjk-loose mt-3 max-w-md text-[0.93rem] leading-relaxed text-paper/70">
+                  <span data-en>{card.body.en}</span>
+                  <span data-zh>{card.body.zh}</span>
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-2">
+                  {card.tags.map((tag) => (
+                    <span class="border border-paper/20 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-paper/65">
+                      <span data-en>{tag.en}</span>
+                      <span data-zh>{tag.zh}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <p class="mt-7 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-yellow">
+                  <span data-en>{card.cta.en}</span>
+                  <span data-zh>{card.cta.zh}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </p>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
