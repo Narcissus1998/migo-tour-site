@@ -57,6 +57,23 @@ npm run preview    # 预览构建结果
 
 > 本项目用 npm 安装（bun 安装时 `yargs-parser` 未被正确解包，会导致 `astro build` 报错）。
 
+## 在线预览（GitHub Pages）
+
+- 预览地址：<https://narcissus1998.github.io/migo-tour-site/>
+- 仓库：<https://github.com/Narcissus1998/migo-tour-site>
+- 结构：`main` 分支 = 源码；`gh-pages` 分支 = 构建产物（Pages 从这里发布）
+
+> GitHub Pages 是纯静态托管，`functions/` 不生效，因此预览环境的表单提交会失败 —— 失败时会提示并给一个「用 Email 寄出」的兜底链接。正式表单请部署到 Cloudflare Pages。
+
+### 更新预览
+
+```bash
+node scripts/build-preview.mjs          # 以 /migo-tour-site/ 为 base 构建
+cd dist && git init -b gh-pages && git add -A   && git commit -m "deploy"   && git remote add origin https://github.com/Narcissus1998/migo-tour-site.git   && git push -f origin gh-pages
+```
+
+`scripts/build-preview.mjs` 里固定了仓库名（用于 base 路径），改仓库名需同步修改。
+
 ## 部署（Cloudflare Pages）
 
 1. 仓库根目录设为 `site/`。

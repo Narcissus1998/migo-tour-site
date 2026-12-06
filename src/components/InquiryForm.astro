@@ -441,9 +441,36 @@ const tripTypes = [
           submitBtn.disabled = false;
           submitBtn.style.opacity = '';
           var lang = document.documentElement.getAttribute('data-lang') === 'zh-Hant';
+
+          var lines = [
+            'Name: ' + (payload.name || ''),
+            'Email: ' + (payload.email || ''),
+            'WhatsApp / WeChat: ' + (payload.contact || ''),
+            'Country: ' + (payload.country || ''),
+            'Travel dates: ' + (payload.dates || ''),
+            'Days: ' + (payload.duration || ''),
+            'Group size: ' + (payload.groupSize || ''),
+            'Trip type: ' + (payload.tripType || ''),
+            'Destinations: ' + (payload.destinations || []).join(', '),
+            'Interests: ' + (payload.interests || []).join(', '),
+            '',
+            payload.message || '',
+          ];
+          var mailto =
+            'mailto:eva@migo-tour.com?subject=' +
+            encodeURIComponent('Trip enquiry — ' + (payload.name || '')) +
+            '&body=' +
+            encodeURIComponent(lines.join('
+'));
+
           errorBox.textContent = lang
-            ? '送出時發生問題，請再試一次，或直接用 WhatsApp 聯絡我們。'
-            : 'Something went wrong. Please try again, or message us on WhatsApp.';
+            ? '送出時發生問題。你可以再試一次，或改用電子郵件寄給我們：'
+            : 'Something went wrong. Please try again, or send it to us by email:';
+          var link = document.createElement('a');
+          link.href = mailto;
+          link.className = 'ml-1 underline';
+          link.textContent = lang ? '用 Email 寄出這份諮詢' : 'send this enquiry by email';
+          errorBox.appendChild(link);
           errorBox.classList.remove('hidden');
         });
     });
