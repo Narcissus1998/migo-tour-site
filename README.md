@@ -29,8 +29,8 @@ site/
 │  │  ├─ TrustBar.astro            # 02 平台信任条
 │  │  ├─ About.astro               # 03 品牌自述 + 品牌故事
 │  │  ├─ TwoWays.astro             # 04 双业务分岔
-│  │  ├─ GroupCases.astro          # 05 团队案例 + 案例弹层
-│  │  ├─ CustomJourneys.astro      # 04 小团产品线
+│  │  ├─ CustomJourneys.astro      # 03 小团产品线
+│  │  ├─ GroupCases.astro          # 04 团队案例 + 案例弹层
 │  │  ├─ InquiryForm.astro         # 05 定制表单
 │  │  ├─ Contact.astro             # 06 联系方式 + 企微二维码
 │  │  ├─ FloatingCTA.astro         # 悬浮转化按钮
