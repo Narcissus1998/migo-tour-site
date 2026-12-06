@@ -25,10 +25,10 @@ site/
 │  ├─ pages/index.astro            # 唯一的页面
 │  ├─ layouts/Base.astro           # <head>、SEO、语言判定脚本
 │  ├─ components/
-│  │  ├─ Hero.astro                # 01 开屏
-│  │  ├─ TrustBar.astro            # 02 平台信任条
-│  │  ├─ About.astro               # 03 品牌自述 + 品牌故事
-│  │  ├─ TwoWays.astro             # 04 双业务分岔
+│  │  ├─ Hero.astro                # 开屏
+│  │  ├─ TrustBar.astro            # 平台信任条
+│  │  ├─ TwoWays.astro             # 01 双业务分岔
+│  │  ├─ About.astro               # 02 品牌自述 + 品牌故事
 │  │  ├─ CustomJourneys.astro      # 03 小团产品线
 │  │  ├─ GroupCases.astro          # 04 团队案例 + 案例弹层
 │  │  ├─ InquiryForm.astro         # 05 定制表单
