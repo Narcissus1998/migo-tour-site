@@ -62,6 +62,7 @@ npm run preview    # 预览构建结果
 - 预览地址：<https://narcissus1998.github.io/migo-tour-site/>
 - 仓库：<https://github.com/Narcissus1998/migo-tour-site>
 - 结构：`main` 分支 = 源码；`gh-pages` 分支 = 构建产物（Pages 从这里发布）
+- `gh-pages` 根目录带 `.nojekyll`：GitHub Pages 默认跑 Jekyll，会忽略 `_astro/` 这类下划线目录，加上该文件才能正常加载样式与字体
 
 > GitHub Pages 是纯静态托管，`functions/` 不生效，因此预览环境的表单提交会失败 —— 失败时会提示并给一个「用 Email 寄出」的兜底链接。正式表单请部署到 Cloudflare Pages。
 
@@ -73,6 +74,8 @@ cd dist && git init -b gh-pages && git add -A   && git commit -m "deploy"   && g
 ```
 
 `scripts/build-preview.mjs` 里固定了仓库名（用于 base 路径），改仓库名需同步修改。
+
+> 如果 `git push` 连不上 github.com（连接被重置），可以用 GitHub REST API 提交同样的文件；本机已用这种方式完成发布。
 
 ## 部署（Cloudflare Pages）
 

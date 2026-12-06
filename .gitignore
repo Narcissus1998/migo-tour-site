@@ -3,8 +3,9 @@ dist/
 .astro/
 shots/
 .deploy/
-_gh_*.json
-_gh_payload.json
+_gh_*
+_*.mjs
+_js/
 dev.log
 .DS_Store
 *.log
