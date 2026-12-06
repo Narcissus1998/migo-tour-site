@@ -27,8 +27,8 @@ site/
 │  ├─ components/
 │  │  ├─ Hero.astro                # 开屏
 │  │  ├─ TrustBar.astro            # 平台信任条
-│  │  ├─ TwoWays.astro             # 01 双业务分岔
-│  │  ├─ About.astro               # 02 品牌自述 + 品牌故事
+│  │  ├─ About.astro               # 01 品牌自述 + 品牌故事
+│  │  ├─ TwoWays.astro             # 02 双业务分岔（私人小团在左、团队企业在右）
 │  │  ├─ CustomJourneys.astro      # 03 小团产品线
 │  │  ├─ GroupCases.astro          # 04 团队案例 + 案例弹层
 │  │  ├─ InquiryForm.astro         # 05 定制表单
