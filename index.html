@@ -102,7 +102,7 @@
           apply(window.migoLang);
         });
       })();
-    </script><link rel="stylesheet" href="/migo-tour-site/_astro/index.BBQdysLk.css"></head> <body>  <a href="#plan" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-yellow focus:px-4 focus:py-2 focus:text-ink">
+    </script><link rel="stylesheet" href="/migo-tour-site/_astro/index.D0hO060j.css"></head> <body>  <a href="#plan" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-yellow focus:px-4 focus:py-2 focus:text-ink">
 Skip to enquiry
 </a> <main> <section id="top" class="relative isolate min-h-[100svh] overflow-hidden bg-ink text-paper"> <img src="/migo-tour-site/images/hero-sichuan.webp" alt="Snow peaks rising above a sea of clouds in western Sichuan" class="hero-media absolute inset-0 -z-10 h-full w-full object-cover object-center" width="2000" height="1125" fetchpriority="high" decoding="async"> <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/45 to-ink/20"></div> <div class="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_12%_15%,transparent_0%,rgba(22,19,14,0.45)_100%)]"></div> <div class="relative flex min-h-[100svh] flex-col"> <header class="container-x flex items-center justify-between py-6 md:py-8"> <a href="#top" class="inline-flex items-center" aria-label="Migo Tour — home"> <img src="/migo-tour-site/images/logo.png" alt="Migo Tour" width="600" height="600" class="h-12 w-auto md:h-14"> </a> <div class="flex items-center gap-4"> <span class="hidden text-[10px] uppercase tracking-[0.22em] text-paper/45 sm:inline">
 Chengdu · China
@@ -276,9 +276,36 @@ Chengdu · China
           submitBtn.disabled = false;
           submitBtn.style.opacity = '';
           var lang = document.documentElement.getAttribute('data-lang') === 'zh-Hant';
+
+          var lines = [
+            'Name: ' + (payload.name || ''),
+            'Email: ' + (payload.email || ''),
+            'WhatsApp / WeChat: ' + (payload.contact || ''),
+            'Country: ' + (payload.country || ''),
+            'Travel dates: ' + (payload.dates || ''),
+            'Days: ' + (payload.duration || ''),
+            'Group size: ' + (payload.groupSize || ''),
+            'Trip type: ' + (payload.tripType || ''),
+            'Destinations: ' + (payload.destinations || []).join(', '),
+            'Interests: ' + (payload.interests || []).join(', '),
+            '',
+            payload.message || '',
+          ];
+          var mailto =
+            'mailto:eva@migo-tour.com?subject=' +
+            encodeURIComponent('Trip enquiry — ' + (payload.name || '')) +
+            '&body=' +
+            encodeURIComponent(lines.join('
+'));
+
           errorBox.textContent = lang
-            ? '送出時發生問題，請再試一次，或直接用 WhatsApp 聯絡我們。'
-            : 'Something went wrong. Please try again, or message us on WhatsApp.';
+            ? '送出時發生問題。你可以再試一次，或改用電子郵件寄給我們：'
+            : 'Something went wrong. Please try again, or send it to us by email:';
+          var link = document.createElement('a');
+          link.href = mailto;
+          link.className = 'ml-1 underline';
+          link.textContent = lang ? '用 Email 寄出這份諮詢' : 'send this enquiry by email';
+          errorBox.appendChild(link);
           errorBox.classList.remove('hidden');
         });
     });
