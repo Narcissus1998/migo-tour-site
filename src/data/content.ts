@@ -129,7 +129,7 @@ export const groupCases: GroupCase[] = [
       en: 'A hands-on conservation day inside the panda habitat: guided forest walk, habitat clean-up and an interpretive session with park rangers.',
       zh: '走進大熊貓棲息地的公益體驗日：林間導覽、棲地清理，以及與巡護員的深度對談。',
     },
-    year: '2023',
+    year: '2026',
   },
   {
     id: 'guojiao-cq',
@@ -163,7 +163,7 @@ export const groupCases: GroupCase[] = [
       en: 'A six-day outbound incentive journey for a brand’s VIP clients, from flights and visas to daily hosting and evening programmes.',
       zh: '為品牌 VIP 客戶規劃的六日出境獎勵旅遊，從機票簽證到每日接待與晚宴安排。',
     },
-    year: '2024',
+    year: '2025',
   },
   {
     id: 'maldives',
@@ -180,7 +180,7 @@ export const groupCases: GroupCase[] = [
       en: 'An island escape for top clients: resort selection, private transfers and a relaxed hosting programme built around the group.',
       zh: '為核心客戶安排的海島假期：度假村精選、專屬接送，以及依團隊節奏設計的接待流程。',
     },
-    year: '2024',
+    year: '2025',
   },
 ];
 
