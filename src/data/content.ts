@@ -180,7 +180,7 @@ export const groupCases: GroupCase[] = [
       en: 'An island escape for top clients: resort selection, private transfers and a relaxed hosting programme built around the group.',
       zh: '為核心客戶安排的海島假期：度假村精選、專屬接送，以及依團隊節奏設計的接待流程。',
     },
-    year: '2025',
+    year: '2026',
   },
 ];
 
